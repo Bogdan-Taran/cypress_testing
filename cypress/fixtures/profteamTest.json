@@ -1,0 +1,19 @@
+{
+  "login_url": "https://dev.profteam.su/login",
+  "needs_url": "https://dev.profteam.su/account/needs",
+
+  "studentLogin": "student_six_seven",
+  "studentPassword": "Password67",
+
+  "employeeLogin": "testerEmployer",
+  "employeePasword": "Password1",
+
+  "none_existent_login": "loginNonwwe",
+  "none_existent_password": "Test",
+
+  "need_name": "Тушитель",
+  "salary": 67000,
+  "duties": "Тушить горящие задницы во время матчей по доте",
+  "requirements": "Хорошеее настроение"
+
+}

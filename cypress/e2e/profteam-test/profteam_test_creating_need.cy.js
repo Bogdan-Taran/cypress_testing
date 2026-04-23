@@ -1,0 +1,49 @@
+describe('Create a new need by employee', () => {
+   it('Create a new need success', () => {
+       cy.fixture('profteamTest').then(data =>{
+           cy.log('Переход на страницу авторизации')
+           cy.visit(data.login_url)
+
+           cy.log('Ввод существующего логина')
+           cy.get('input.form-input--text').first().type(data.employeeLogin)
+
+           cy.log('Ввод несуществующего пароля')
+           cy.get('input[class="form-input--password form-input"]').type(data.employeePasword)
+
+           cy.log('Клик по кнопке войти')
+           cy.get('div[class="login-form__button"] button[type="submit"]').click()
+
+           cy.wait(2000);
+
+           cy.log('Проверка переброса на главную страницу')
+           cy.get('button.user-avatar-info__button-logout').should('exist')
+
+           cy.log('Переход на страницу потребностей')
+           cy.visit(data.needs_url)
+
+           cy.log('Нажатие на кнопку потребностей')
+           cy.get('div.needs-block__filters-wrapper button[type="submit"]').click()
+
+           cy.log('Ввод названия')
+           cy.get('div.form-control--responsive input[placeholder="Кладовщик"]:visible').type(data.need_name)
+
+           cy.log('Выбор типа заработной платы')
+           cy.contains('label', 'Фиксированная').click()
+
+           cy.log('Ввод зарплаты')
+           cy.get('input[placeholder="100000"').type(data.salary)
+
+           cy.log('Ввод обязанностей')
+           cy.get('textarea[placeholder="Обязанности сотрудника"]:visible').type(data.duties)
+
+           cy.log('Ввод требований')
+           cy.get('textarea[placeholder="Ваши требования"]:visible').type(data.duties)
+
+           cy.log('Нажатие на кнопку создания')
+           cy.get('div.form__buttons button[type="submit"]').contains('Создать потребность').click()
+
+           cy.log('Проверка создания потребности')
+           cy.contains('h2', data.need_name).should('exist')
+       })
+   }) 
+});
